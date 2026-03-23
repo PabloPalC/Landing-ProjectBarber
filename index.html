@@ -18,9 +18,25 @@
 	<meta name="twitter:description" content="Reserva tu corte y barba en Project Barber, barberia en Cartagena.">
 	<meta name="twitter:image" content="media/img/hero_banner.jpg">
 
-	<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-	<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+	<script src="https://cdn.tailwindcss.com"></script>
+	<script>
+		tailwind.config = {
+			theme: {
+				extend: {
+					fontFamily: {
+						display: ['Oswald', 'sans-serif'],
+						body: ['Manrope', 'sans-serif'],
+					},
+					colors: {
+						dark: { 50: '#0c0c0c', 100: '#111111', 900: '#050505' },
+						warm: { 400: '#c8a87c', 500: '#b89968' },
+					},
+				}
+			}
+		}
+	</script>
 
 	<link rel="stylesheet" href="styles.css">
 
@@ -49,99 +65,146 @@
 		}
 	</script>
 </head>
-<body>
+<body class="font-body">
 
-	<nav data-aos="fade-down">
-		<ul>
+	<!-- Grain overlay -->
+	<div class="grain" aria-hidden="true"></div>
+
+	<!-- Custom Cursor -->
+	<div class="cursor-dot" aria-hidden="true"></div>
+	<div class="cursor-ring" aria-hidden="true"></div>
+
+	<!-- ═══ NAVBAR ═══ -->
+	<nav class="navbar" id="navbar">
+		<a href="#inicio">
+			<img src="media/img/logo blanco.png" alt="Project Barber" class="nav-logo">
+		</a>
+		<button class="nav-toggle" id="navToggle" aria-label="Abrir menu">
+			<span></span>
+			<span></span>
+			<span></span>
+		</button>
+		<ul class="nav-links" id="navLinks">
 			<li><a href="#inicio">Inicio</a></li>
 			<li><a href="#barberos">Barberos</a></li>
 			<li><a href="#contacto">Contacto</a></li>
+			<li>
+				<a href="https://booksy.com/es-es/29393_project-barber_barberia_81098_los-dolores#ba_s=seo" class="btn-cta !py-2.5 !px-6 !text-xs" target="_blank" rel="noopener noreferrer">
+					<span>Reservar</span>
+				</a>
+			</li>
 		</ul>
 	</nav>
 
+	<!-- ═══ HERO ═══ -->
 	<header id="inicio" class="hero">
-		<div class="hero-content" data-aos="zoom-in">
-			<img src="media/img/logo.png" alt="Project Barber" class="hero-logo">
-			<h1 class="hero-title">Barberia en Cartagena con estilo propio</h1>
+		<div class="hero-bg" aria-hidden="true"></div>
+		<div class="hero-overlay" aria-hidden="true"></div>
+		<div class="hero-content">
+			<img src="media/img/logo blanco.png" alt="Project Barber" class="hero-logo">
+			<h1 class="hero-title">Barberia en Cartagena<br>con estilo propio</h1>
 			<p class="hero-tagline">Precision, estilo y detalle en cada pasada de navaja.</p>
 			<div class="hero-buttons">
-				<a href="https://wa.me/34601866959" class="btn-cta" target="_blank" rel="noopener noreferrer">Reservar cita</a>
+				<a href="https://booksy.com/es-es/29393_project-barber_barberia_81098_los-dolores#ba_s=seo" class="btn-cta" target="_blank" rel="noopener noreferrer">
+					<span>Reservar cita</span>
+				</a>
 				<a href="#barberos" class="btn-ghost">Ver barberos</a>
 			</div>
 		</div>
 	</header>
 
-	<section class="train-best" aria-label="Experiencia de barberia">
-		<div class="train-best-content" data-aos="fade-right">
-			<h2>Tu estilo, nuestra firma</h2>
-			<p class="train-text">En Project Barber convertimos cada cita en una experiencia. Analizamos tu tipo de rostro, textura de cabello y rutina diaria para crear un look que te represente de verdad.</p>
-			<p class="seo-copy">Si buscas una barberia en Cartagena donde se cuide cada detalle del corte y la barba, aqui tienes un equipo profesional con trato cercano en la zona de Los Dolores.</p>
+	<!-- ═══ MARQUEE ═══ -->
+	<div class="marquee-wrapper" aria-hidden="true">
+		<div class="marquee-track">
+			<span>Fades · Barba · Corte Clasico · Ritual Premium · Asesoria de Imagen · Navaja · Fades · Barba · Corte Clasico · Ritual Premium · Asesoria de Imagen · Navaja · </span>
+			<span>Fades · Barba · Corte Clasico · Ritual Premium · Asesoria de Imagen · Navaja · Fades · Barba · Corte Clasico · Ritual Premium · Asesoria de Imagen · Navaja · </span>
 		</div>
-		<div class="train-best-image" data-aos="fade-left" aria-hidden="true">
-			<div class="showcase-panel"></div>
+	</div>
+
+	<!-- ═══ TU ESTILO, NUESTRA FIRMA ═══ -->
+	<section class="section-firma" aria-label="Experiencia de barberia">
+		<div class="firma-text">
+			<span class="firma-label reveal-left">Experiencia</span>
+			<h2 class="reveal-left delay-1">Tu estilo,<br>nuestra firma</h2>
+			<p class="train-text reveal-left delay-2">En Project Barber convertimos cada cita en una experiencia. Analizamos tu tipo de rostro, textura de cabello y rutina diaria para crear un look que te represente de verdad.</p>
+			<p class="seo-copy reveal-left delay-3">Si buscas una barberia en Cartagena donde se cuide cada detalle del corte y la barba, aqui tienes un equipo profesional con trato cercano en la zona de Los Dolores.</p>
+			<div class="firma-cta reveal-left delay-4">
+				<a href="https://booksy.com/es-es/29393_project-barber_barberia_81098_los-dolores#ba_s=seo" class="btn-cta" target="_blank" rel="noopener noreferrer">
+					<span>Quiero mi cambio</span>
+				</a>
+			</div>
+		</div>
+		<div class="firma-image reveal-scale">
+			<img src="media/img/nuestra_firma.jpg" alt="Barberia Project Barber interior" loading="lazy">
 		</div>
 	</section>
 
-	<div class="train-best-cta" data-aos="fade-up">
-		<a href="https://booksy.com/es-es/29393_project-barber_barberia_81098_los-dolores#ba_s=seo" class="btn-cta" target="_blank" rel="noopener noreferrer">Quiero mi cambio</a>
-	</div>
-
+	<!-- ═══ BARBEROS ═══ -->
 	<main>
-		<section id="barberos" class="disciplines">
-			<h2 data-aos="fade-up">Nuestros barberos</h2>
-			<div class="grid-disciplines">
-				<div class="flip-card" data-aos="flip-left">
-					<div class="flip-card-inner">
-						<div class="flip-front barber-luis">
-							<h3>Luis</h3>
-						</div>
-						<div class="flip-back">
-							<i class="fas fa-scissors discipline-icon" aria-hidden="true"></i>
-							<h4>Senior Barber</h4>
-							<p>Especialista en fades limpios y acabados de maxima precision.</p>
-						</div>
+		<section id="barberos" class="section-barberos">
+			<div class="section-line reveal" aria-hidden="true"></div>
+			<h2 class="reveal">Nuestros barberos</h2>
+			<p class="section-subtitle reveal delay-1">El equipo que define tu estilo</p>
+
+			<div class="barbers-grid">
+				<!-- Luis -->
+				<div class="barber-card barber-luis reveal delay-1">
+					<div class="barber-card-image" aria-hidden="true"></div>
+					<div class="barber-card-overlay"></div>
+					<div class="barber-card-icon">
+						<i class="fas fa-scissors" aria-hidden="true"></i>
+					</div>
+					<div class="barber-card-info">
+						<h3>Luis</h3>
+						<p class="barber-card-role">Senior Barber</p>
+						<p class="barber-card-desc">Especialista en fades limpios y acabados de maxima precision.</p>
 					</div>
 				</div>
 
-				<div class="flip-card" data-aos="flip-left" data-aos-delay="200">
-					<div class="flip-card-inner">
-						<div class="flip-front barber-nacho">
-							<h3>Nacho</h3>
-						</div>
-						<div class="flip-back">
-							<i class="fas fa-user-tie discipline-icon" aria-hidden="true"></i>
-							<h4>Barba y estilo</h4>
-							<p>Perfilado a navaja y diseño de barba para un look mas definido.</p>
-						</div>
+				<!-- Nacho -->
+				<div class="barber-card barber-nacho reveal delay-2">
+					<div class="barber-card-image" aria-hidden="true"></div>
+					<div class="barber-card-overlay"></div>
+					<div class="barber-card-icon">
+						<i class="fas fa-user-tie" aria-hidden="true"></i>
+					</div>
+					<div class="barber-card-info">
+						<h3>Nacho</h3>
+						<p class="barber-card-role">Barba y estilo</p>
+						<p class="barber-card-desc">Perfilado a navaja y diseño de barba para un look mas definido.</p>
 					</div>
 				</div>
 
-				<div class="flip-card" data-aos="flip-left" data-aos-delay="400">
-					<div class="flip-card-inner">
-						<div class="flip-front barber-ramon">
-							<h3>Ramon</h3>
-						</div>
-						<div class="flip-back">
-							<i class="fas fa-fire discipline-icon" aria-hidden="true"></i>
-							<h4>Ritual premium</h4>
-							<p>Corte completo con asesoria personalizada para potenciar tu imagen.</p>
-						</div>
+				<!-- Ramon -->
+				<div class="barber-card barber-ramon reveal delay-3">
+					<div class="barber-card-image" aria-hidden="true"></div>
+					<div class="barber-card-overlay"></div>
+					<div class="barber-card-icon">
+						<i class="fas fa-fire" aria-hidden="true"></i>
+					</div>
+					<div class="barber-card-info">
+						<h3>Ramon</h3>
+						<p class="barber-card-role">Ritual premium</p>
+						<p class="barber-card-desc">Corte completo con asesoria personalizada para potenciar tu imagen.</p>
 					</div>
 				</div>
 			</div>
 		</section>
 	</main>
 
+	<!-- ═══ FOOTER ═══ -->
 	<footer id="contacto">
 		<div class="footer-container">
-			<div class="footer-col" data-aos="fade-up">
+			<div class="footer-col reveal">
 				<h3>Contacto</h3>
 				<p><i class="fas fa-map-marker-alt"></i> C. Carr. de la Palma, 11, 30310 Cartagena, Murcia</p>
 				<p><i class="fas fa-phone"></i> 601 86 69 59</p>
-				<a href="https://wa.me/34601866959" class="btn-cta" target="_blank" rel="noopener noreferrer">Reservar via WhatsApp</a>
+				<a href="https://booksy.com/es-es/29393_project-barber_barberia_81098_los-dolores#ba_s=seo" class="btn-cta" target="_blank" rel="noopener noreferrer">
+					<span><i class="fab fa-whatsapp"></i> Reservar</span>
+				</a>
 			</div>
 
-			<div class="footer-col" data-aos="fade-up" data-aos-delay="200">
+			<div class="footer-col reveal delay-2">
 				<h3>Horario</h3>
 				<div class="schedule-grid">
 					<div class="schedule-row"><span class="day">Lun - Vie</span> <span class="hours">10:00-14:00, 16:00-21:00</span></div>
@@ -149,15 +212,117 @@
 					<div class="schedule-row"><span class="day">Domingo</span> <span class="hours closed">Cerrado</span></div>
 				</div>
 			</div>
+
+			<div class="footer-col reveal delay-3">
+				<h3>Siguenos</h3>
+				<div class="footer-social">
+					<a href="https://wa.me/34601866959" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+						<i class="fab fa-whatsapp"></i>
+					</a>
+					<a href="https://booksy.com/es-es/29393_project-barber_barberia_81098_los-dolores#ba_s=seo" target="_blank" rel="noopener noreferrer" aria-label="Booksy">
+						<i class="fas fa-calendar-check"></i>
+					</a>
+				</div>
+			</div>
+		</div>
+
+		<div class="footer-bottom">
+			<p>&copy; 2025 Project Barber. Todos los derechos reservados.</p>
 		</div>
 	</footer>
 
-	<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+	<!-- ═══ SCRIPTS ═══ -->
 	<script>
-		AOS.init({
-			duration: 1000,
-			once: true,
-			offset: 90
+		// ── Intersection Observer (replaces AOS) ──
+		const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, .reveal-blur');
+		const observer = new IntersectionObserver((entries) => {
+			entries.forEach(entry => {
+				if (entry.isIntersecting) {
+					entry.target.classList.add('is-visible');
+					observer.unobserve(entry.target);
+				}
+			});
+		}, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+		reveals.forEach(el => observer.observe(el));
+
+		// ── Navbar scroll effect ──
+		const navbar = document.getElementById('navbar');
+		let lastScroll = 0;
+
+		window.addEventListener('scroll', () => {
+			const y = window.scrollY;
+			if (y > 60) {
+				navbar.classList.add('scrolled');
+			} else {
+				navbar.classList.remove('scrolled');
+			}
+			lastScroll = y;
+		}, { passive: true });
+
+		// ── Mobile menu ──
+		const toggle = document.getElementById('navToggle');
+		const links = document.getElementById('navLinks');
+
+		toggle.addEventListener('click', () => {
+			toggle.classList.toggle('active');
+			links.classList.toggle('open');
+			document.body.style.overflow = links.classList.contains('open') ? 'hidden' : '';
+		});
+
+		links.querySelectorAll('a').forEach(a => {
+			a.addEventListener('click', () => {
+				toggle.classList.remove('active');
+				links.classList.remove('open');
+				document.body.style.overflow = '';
+			});
+		});
+
+		// ── Custom cursor ──
+		const dot = document.querySelector('.cursor-dot');
+		const ring = document.querySelector('.cursor-ring');
+
+		if (window.matchMedia('(pointer: fine)').matches) {
+			let mouseX = 0, mouseY = 0;
+			let ringX = 0, ringY = 0;
+
+			document.addEventListener('mousemove', e => {
+				mouseX = e.clientX;
+				mouseY = e.clientY;
+				dot.style.transform = `translate(${mouseX - 4}px, ${mouseY - 4}px)`;
+			});
+
+			function animateRing() {
+				ringX += (mouseX - 20 - ringX) * 0.12;
+				ringY += (mouseY - 20 - ringY) * 0.12;
+				ring.style.transform = `translate(${ringX}px, ${ringY}px)`;
+				requestAnimationFrame(animateRing);
+			}
+			animateRing();
+
+			// Hover effect on interactive elements
+			const hoverTargets = document.querySelectorAll('a, button, .barber-card');
+			hoverTargets.forEach(el => {
+				el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+				el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+			});
+		} else {
+			// Hide cursor elements on touch devices
+			dot.style.display = 'none';
+			ring.style.display = 'none';
+		}
+
+		// ── Smooth anchor scrolling ──
+		document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+			anchor.addEventListener('click', function (e) {
+				const target = document.querySelector(this.getAttribute('href'));
+				if (target) {
+					e.preventDefault();
+					const offset = 80;
+					const top = target.getBoundingClientRect().top + window.scrollY - offset;
+					window.scrollTo({ top, behavior: 'smooth' });
+				}
+			});
 		});
 	</script>
 </body>
